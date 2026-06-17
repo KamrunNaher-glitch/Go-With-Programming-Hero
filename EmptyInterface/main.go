@@ -2,31 +2,25 @@ package main
 
 import "fmt"
 
-type PaymentMethod interface {
-	pay(amount float64)
-}
+// any = interface{}
+// type assertion
+// ok idiom
 
-type Bkash struct {
-	apiKey string
-}
+func Process(data any) {
 
-func (bk Bkash) pay(amount float64) {
-	fmt.Printf("Paying %.2f tk with Bkash ",amount)
-}
-type PaymentService struct{
-	method  PaymentMethod
-}
-
-
-
-func (ps PaymentService) checkout(){
-	ps.method.pay(10.0)
-}
-func main() {
-	bkash := Bkash{apiKey: "122555"}
-	paymentService :=PaymentService{
-		method:bkash ,
+	strData, ok := data.(string)
+	if ok {
+		fmt.Println(len(strData))
 	}
-	paymentService.checkout()
 
+	intData, ok := data.(int)
+	if ok {
+		fmt.Println(intData + 100)
+	}
+
+}
+
+func main() {
+	// Print([]int{6, 7, 2, 9})
+	Process(100)
 }
